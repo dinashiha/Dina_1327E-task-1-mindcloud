@@ -1,0 +1,146 @@
+ First problem Drinks code
+
+#include <iostream>
+using namespace std;
+ 
+int main () {
+    int n;
+    
+    
+    std::cin >> n; 
+    double numbers[n];
+   
+    double sum = 0;
+    
+    for( int i=0; i< n; i++) {
+       std::cin>> numbers[i];
+        sum+= numbers[i];
+    }
+    double average = sum/n;
+    
+        std:: cout <<  average<< std:: endl;
+        return 0;
+        
+    }
+
+Second problem Anton and digits
+ #include <iostream>
+ #include <algorithm> 
+
+ int main() {
+    long long k2, k3, k5, k6;
+    std::cin >> k2 >> k3 >> k5 >> k6;
+
+    long long num_256 = std::min({k2, k5, k6});
+
+    
+    k2 -= num_256;
+    k5 -= num_256;
+    k6 -= num_256;
+
+
+    long long num_32 = std::min(k2, k3);
+
+   
+    long long total_sum = num_256 * 256 + num_32 * 32;
+
+    std::cout << total_sum << std::endl;
+
+    return 0;
+ }
+
+
+Third problem GCD
+
+#include <iostream>
+
+int main() {
+    int t;
+    std::cin >> t;  
+   
+    for (int i = 0; i < t; ++i) {
+        int n;
+        std::cin >> n;
+
+              std::cout << n / 2 << std::endl;
+    }
+
+    return 0;
+}
+
+ 
+forth problem 
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    std::vector<std::vector<int>> arr(n, std::vector<int>(n));
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            std::cin >> arr[i][j];
+        }
+    }
+
+    long long primary_diagonal_sum = 0;
+    long long secondary_diagonal_sum = 0;
+
+    for (int i = 0; i < n; ++i) {
+        primary_diagonal_sum += arr[i][i];
+        secondary_diagonal_sum += arr[i][n - 1 - i];
+    }
+
+    long long absolute_difference = std::abs(primary_diagonal_sum - secondary_diagonal_sum);
+    std::cout << absolute_difference << std::endl;
+
+    return 0;
+}
+ 
+fifth problem
+
+#include <iostream>
+#include <vector>
+
+int main() {
+    int s, t;  
+    std::cin >> s >> t;
+
+    int a, b;  
+    std::cin >> a >> b;
+
+    int m, n;  
+    std::cin >> m >> n;
+
+    
+    std::vector<int> apples(m);
+    int apple_count = 0;
+    for (int i = 0; i < m; ++i) {
+        std::cin >> apples[i];
+        int final_position = a + apples[i];  
+        if (final_position >= s && final_position <= t) {
+            apple_count++;
+        }
+    }
+
+   
+    std::vector<int> oranges(n);
+    int orange_count = 0;
+    for (int i = 0; i < n; ++i) {
+        std::cin >> oranges[i];
+        int final_position = b + oranges[i];  
+        if (final_position >= s && final_position <= t) {
+            orange_count++;
+        }
+    }
+
+    
+    std::cout << apple_count << std::endl;
+    std::cout << orange_count << std::endl;
+
+    return 0;
+}
+
